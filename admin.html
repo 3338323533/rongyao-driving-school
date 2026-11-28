@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F4E79" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>驾校管理 · 荣耀驾校</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere-photo"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
+  <section class="admin-login" id="login-view">
+    <article class="card">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" />
+        <span class="brand-text">
+          <span class="brand-name">荣耀驾校</span>
+          <span class="brand-sub">HONOUR DRIVING SCHOOL</span>
+        </span>
+      </a>
+      <h1>驾校管理</h1>
+      <p class="preview-banner" id="preview-banner" hidden role="status"></p>
+      <p class="sheet-lead">查看咨询预约，修改校名、地址、电话和营业时间。本地演示密码写在项目 README 里，公开部署前必须更换。</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-password">密码</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <p id="login-error" class="form-error" hidden></p>
+        <div class="form-actions">
+          <a class="btn btn-ghost" href="index.html">返回首页</a>
+          <button class="btn btn-primary" type="submit">登录</button>
+        </div>
+      </form>
+    </article>
+  </section>
+
+  <div class="admin-shell" id="app-view" hidden>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-mark" src="assets/favicon.svg" alt="" />
+          <span class="brand-text">
+            <span class="brand-name">驾校管理</span>
+            <span class="brand-sub">荣耀驾校</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn-ghost" href="index.html">返回前台</a>
+          <button class="btn btn-primary" type="button" id="btn-logout">退出</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="is-on" data-tab="appt">咨询预约</button>
+      <button type="button" data-tab="info">驾校信息</button>
+    </div>
+
+    <div class="admin-panel" id="panel-appt">
+      <div class="admin-pad">
+        <div class="admin-stat" id="admin-stat"></div>
+        <form class="admin-filters" id="filter-form">
+          <div class="field">
+            <label for="f-date">预约日期</label>
+            <input id="f-date" name="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="f-status">状态</label>
+            <select id="f-status" name="status">
+              <option value="">全部状态</option>
+              <option>待联系</option>
+              <option>已确认</option>
+              <option>已到访</option>
+              <option>未到</option>
+              <option>已取消</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-q">姓名 / 手机 / 编号</label>
+            <input id="f-q" name="q" type="search" placeholder="搜索" />
+          </div>
+          <button class="btn btn-ghost" type="submit">筛选</button>
+          <button class="btn btn-text" type="button" id="btn-today">看今天</button>
+        </form>
+        <form class="cap-edit" id="cap-form">
+          <div class="field">
+            <label for="f-cap">每日上限</label>
+            <input id="f-cap" name="dailyCap" type="number" min="0" max="9999" step="1" />
+          </div>
+          <button class="btn btn-primary" type="submit">保存上限</button>
+          <span class="form-hint">0 表示不限制。已取消的预约不占名额。</span>
+        </form>
+      </div>
+      <div class="card admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>姓名</th>
+              <th>手机号</th>
+              <th>事项</th>
+              <th>时段</th>
+              <th>备注</th>
+              <th>提交时间</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="appt-rows"></tbody>
+        </table>
+        <div class="admin-empty" id="appt-empty" hidden>没有符合条件的预约。</div>
+      </div>
+      <div class="admin-cards" id="appt-cards"></div>
+    </div>
+
+    <div class="admin-panel" id="panel-info" hidden>
+      <div class="admin-pad">
+        <p class="sheet-lead">这里改的是校名、地址、电话、微信和营业时间。费用、学时、奖励和退费标准写在首页，后台不能改，避免数字被误改。</p>
+        <form id="info-form" class="card panel-card">
+          <div class="form-grid">
+            <div class="field">
+              <label for="school_name">驾校名称</label>
+              <input id="school_name" name="school_name" required maxlength="30" />
+            </div>
+            <div class="field">
+              <label for="school_name_en">英文名称</label>
+              <input id="school_name_en" name="school_name_en" maxlength="60" />
+            </div>
+            <div class="field">
+              <label for="address">完整地址</label>
+              <input id="address" name="address" required maxlength="100" />
+            </div>
+            <div class="field">
+              <label for="address_short">简短地址</label>
+              <input id="address_short" name="address_short" maxlength="80" />
+              <p class="form-hint">显示在首页图片角标上。可以比完整地址短一点。</p>
+            </div>
+            <div class="field">
+              <label for="phone">电话</label>
+              <input id="phone" name="phone" required maxlength="20" />
+              <p class="form-hint">还不知道就保留「待补充」，不要填写猜测的号码。</p>
+            </div>
+            <div class="field">
+              <label for="wechat">微信 / 企业微信</label>
+              <input id="wechat" name="wechat" required maxlength="80" />
+              <p class="form-hint">还没有就保留「待补充」。如果以后有链接，以 http:// 或 https:// 开头才会变成可点击链接。</p>
+            </div>
+            <div class="field">
+              <label for="hours">营业时间</label>
+              <input id="hours" name="hours" required maxlength="40" />
+              <p class="form-hint">未知请填「待补充」。若填写 08:30–17:30 这种格式，首页会按北京时间显示是否在营业时间内。</p>
+            </div>
+          </div>
+          <p id="info-error" class="form-error" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">保存驾校信息</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

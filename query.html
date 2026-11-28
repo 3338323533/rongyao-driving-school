@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F4E79" />
+  <title>预约查询 · 荣耀驾校</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere-photo"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+  <main class="narrow-shell">
+    <article class="card panel-card">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" />
+        <span class="brand-text">
+          <span class="brand-name" data-site="school_name">荣耀驾校</span>
+          <span class="brand-sub" data-site="school_name_en">HONOUR DRIVING SCHOOL</span>
+        </span>
+      </a>
+      <h1>查询预约</h1>
+      <p class="preview-banner" id="preview-banner" hidden role="status"></p>
+      <p class="sheet-lead">输入预约编号和报名时填写的手机号。编号形如 RY 加日期加三位序号。</p>
+      <form id="query-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="q-code">预约编号</label>
+            <input id="q-code" name="code" required maxlength="20" autocomplete="off" placeholder="例如 RY20261128001" />
+          </div>
+          <div class="field">
+            <label for="q-phone">手机号</label>
+            <input id="q-phone" name="phone" type="tel" inputmode="numeric" required maxlength="11" autocomplete="tel" placeholder="11 位大陆手机号" />
+          </div>
+        </div>
+        <p id="query-error" class="form-error" hidden></p>
+        <div class="form-actions">
+          <a class="btn btn-ghost" href="index.html">返回首页</a>
+          <button class="btn btn-primary" type="submit" id="query-submit">查询</button>
+        </div>
+      </form>
+      <div class="query-result" id="query-result" hidden>
+        <dl>
+          <dt>预约编号</dt><dd id="r-code"></dd>
+          <dt>姓名</dt><dd id="r-name"></dd>
+          <dt>咨询事项</dt><dd id="r-biz"></dd>
+          <dt>到校时段</dt><dd id="r-slot"></dd>
+          <dt>状态</dt><dd id="r-status"></dd>
+          <dt>备注</dt><dd id="r-note"></dd>
+          <dt>提交时间</dt><dd id="r-time"></dd>
+        </dl>
+        <p class="form-hint" id="r-contact"></p>
+      </div>
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="query.js"></script>
+</body>
+</html>
